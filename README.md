@@ -21,6 +21,27 @@ A Clash Meta GUI based on <a href="https://github.com/tauri-apps/tauri">Tauri</a
   <a href="./README.md">简体中文</a>
 </p>
 
+## Android 移植版（`clash-verge-android`）
+
+基于 `clash-verge-rev 2.6.0`（Tauri 2）移植的 Android APK，内置进程内 `mihomo`（v1.19.35）内核与系统 `VpnService`。构建与架构说明见 [ANDROID_PORT.md](./ANDROID_PORT.md)。
+
+### 安装包下载
+
+- **Release 页面**：[v2.6.0-android](https://github.com/leishang0307/clash-verge-android/releases/tag/v2.6.0-android)
+- **安装包**：`clash-verge-android-release.apk`
+- **架构 / 系统要求**：`arm64-v8a`，Android 7.0+（`minSdk 24` / `targetSdk 37`）
+- **体积**：`45.04 MB`（`47,224,067` bytes，Rust release + Go `-s -w` + strip + R8 正式签名）
+- **SHA-256**：`8A9C9C8BDF5730050BACD128082C1A463E2476C771053B8538BB7C46EB429944`
+
+### 安装与使用说明
+
+- **首次打开代理**：Android 端不修改系统代理，请在「网络设置」中直接打开 **虚拟网卡模式（Tun Mode / VPN）** 开关；首次开启会依次弹出通知权限（Android 13+）和系统 VPN 授权确认框。
+- **顶部状态栏通知**：代理开启后顶部状态栏会常驻显示盾牌图标，下拉通知栏可查看状态或直接点击 **「断开」** 停止 VPN（应用内开关会自动同步）。
+- **从旧版 debug 包升级**：因签名证书已从 debug 切换为 release 正式签名，请先**卸载旧的 debug 版**再安装 `clash-verge-android-release.apk`。
+- **内置 Geo 数据库**：已预置 `Country.mmdb`、`geoip.dat`、`geosite.dat`，首次启动自动释放到应用数据目录。
+
+---
+
 ## Preview
 
 | Dark                             | Light                             |
