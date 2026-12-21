@@ -1,0 +1,47 @@
+// Resolves Tauri Android plugin modules dynamically from CARGO_HOME / ~/.cargo
+// and the in-repo vendor/ directory to keep the project portable across machines.
+def resolveCargoCrateAndroidDir = { String crateDirName, String subPath ->
+    def candidates = []
+    def cargoHome = System.getenv("CARGO_HOME")
+    if (cargoHome != null && !cargoHome.trim().isEmpty()) {
+        candidates << new File(cargoHome, "registry/src")
+    }
+    candidates << new File(System.getProperty("user.home"), ".cargo/registry/src")
+    candidates << new File(settingsDir, "../../../../../toolchain/cargo/registry/src")
+
+    for (File regSrc : candidates) {
+        if (regSrc.isDirectory()) {
+            def indexDirs = regSrc.listFiles()?.findAll { it.isDirectory() } ?: []
+            for (File idxDir : indexDirs) {
+                def target = new File(idxDir, "${crateDirName}/${subPath}")
+                if (target.isDirectory()) {
+                    // Use absoluteFile (not canonicalFile) to preserve ASCII junction paths on Windows.
+                    return target.absoluteFile
+                }
+            }
+        }
+    }
+    throw new GradleException(
+        "Could not locate Android module '${crateDirName}/${subPath}' in CARGO_HOME or ~/.cargo/registry/src. " +
+        "Run 'cargo fetch' (or set CARGO_HOME) before building Android."
+    )
+}
+
+include ':tauri-android'
+project(':tauri-android').projectDir = resolveCargoCrateAndroidDir("tauri-2.13.1", "mobile/android")
+include ':tauri-plugin-clipboard-manager'
+project(':tauri-plugin-clipboard-manager').projectDir = resolveCargoCrateAndroidDir("tauri-plugin-clipboard-manager-2.5.0", "android")
+include ':tauri-plugin-deep-link'
+project(':tauri-plugin-deep-link').projectDir = resolveCargoCrateAndroidDir("tauri-plugin-deep-link-2.6.3", "android")
+include ':tauri-plugin-dialog'
+project(':tauri-plugin-dialog').projectDir = resolveCargoCrateAndroidDir("tauri-plugin-dialog-2.9.0", "android")
+include ':tauri-plugin-fs'
+project(':tauri-plugin-fs').projectDir = resolveCargoCrateAndroidDir("tauri-plugin-fs-2.8.0", "android")
+include ':tauri-plugin-mihomo'
+project(':tauri-plugin-mihomo').projectDir = new File(settingsDir, "../../../vendor/tauri-plugin-mihomo/android")
+include ':tauri-plugin-notification'
+project(':tauri-plugin-notification').projectDir = resolveCargoCrateAndroidDir("tauri-plugin-notification-2.8.1", "android")
+include ':tauri-plugin-opener'
+project(':tauri-plugin-opener').projectDir = resolveCargoCrateAndroidDir("tauri-plugin-opener-2.7.3", "android")
+include ':tauri-plugin-shell'
+project(':tauri-plugin-shell').projectDir = resolveCargoCrateAndroidDir("tauri-plugin-shell-2.6.0", "android")

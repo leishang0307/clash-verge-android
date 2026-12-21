@@ -1,0 +1,30 @@
+[target.aarch64-unknown-linux-gnu]
+linker = "aarch64-linux-gnu-gcc"
+
+[target.armv7-unknown-linux-gnueabihf]
+linker = "arm-linux-gnueabihf-gcc"
+
+# Android cross-compilation target flags (NDK API 24+).
+# Set CARGO_TARGET_<TRIPLE>_LINKER to your NDK clang binary (e.g.
+# "$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/<host>/bin/clang") rather than the
+# *.cmd wrappers on Windows so response-file encoding stays UTF-8.
+[target.aarch64-linux-android]
+rustflags = ["-C", "link-arg=--target=aarch64-linux-android24"]
+
+[target.armv7-linux-androideabi]
+rustflags = ["-C", "link-arg=--target=armv7a-linux-androideabi24"]
+
+[target.i686-linux-android]
+rustflags = ["-C", "link-arg=--target=i686-linux-android24"]
+
+[target.x86_64-linux-android]
+rustflags = ["-C", "link-arg=--target=x86_64-linux-android24"]
+
+# 网络：cargo 内置 libgit2 在当前代理下拉 git 依赖会超时/502，改用 git CLI
+[net]
+git-fetch-with-cli = true
+retry = 5
+
+[alias]
+clippy-all = "clippy --all-targets --all-features -- -D warnings"
+clippy-only = "clippy --all-targets  --features clippy -- -D warnings"

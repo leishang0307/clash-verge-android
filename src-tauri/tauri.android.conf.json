@@ -1,0 +1,20 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "bundle": {
+    "externalBin": [],
+    "resources": []
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Clash Verge",
+        "url": "index.html",
+        "width": 940,
+        "height": 700,
+        "resizable": true,
+        "fullscreen": false
+      }
+    ]
+  }
+}
